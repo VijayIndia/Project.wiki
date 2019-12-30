@@ -1,12 +1,12 @@
 a)Configurations can be loaded from external environments such as
 
-   i)Property files
+               i)Property files
 
-   ii)YAML files
+               ii)YAML files
 
-   iii)Environmental Variables
+              iii)Environmental Variables
 
-   iv)Command line arguments
+               iv)Command line arguments
 
 
 b)Overriding of the properties will be happening in the following order

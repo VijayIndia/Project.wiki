@@ -21,3 +21,22 @@ ii)Task are Threads which executes the Application Code<br>
 |Step 3:Transform the data |Filtering,Sorting|df.filter()- Filtering<br>orderBy - Sorting<br>|
 |Step 4:Write the Data |df.write()<br>.mode(SaveMode.Overwrite)<br>||
 
+**Reading Input format:**<br>
+
+|Input Format||
+|---|---|
+|.option("header","true")| if Title column is present then True|
+|.option("multiline","true")|if a single row data is present in multiple lines|
+|.option("sep",";")|Separator between each column|
+|.option("quote","^")|Consider ^ as quotes|
+|.option("dateFormat","M/d/y")|Date Format is read based on the following format|
+|.option("inferSchema",true)|Spark should figure out the Schema & datatype|
+|.schema(schema)|If UserDefined Schema type needs to be used ,<br> Ex: DataTypes.createStructType(new StructField[]{<br>DataTypes.createStructField("field_name",DataTypes.IntegerType,isNullable)<br>}|
+|.load("src/main/resources/a.txt")|Read the data from file path|
+
+**Print the Details:**<br>
+
+|Input Format|Usage|Customization|
+|--|--|----|
+|df.show()|Print the DataSet Frame|df.show(7)-Only 7 rows,<br>df.show(7,90)- After 90 characters truncate|
+|df.printSchema()|Print the Schema which is fetched|

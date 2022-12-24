@@ -31,8 +31,9 @@ ii)Task are Threads which executes the Application Code<br>
 |.option("quote","^")|Consider ^ as quotes|
 |.option("dateFormat","M/d/y")|Date Format is read based on the following format|
 |.option("inferSchema",true)|Spark should figure out the Schema & datatype|
-|.schema(schema)|If UserDefined Schema type needs to be used ,<br> Ex: DataTypes.createStructType(new StructField[]{<br>DataTypes.createStructField("field_name",DataTypes.IntegerType,isNullable)<br>}|
+|.schema(schema)|If UserDefined Schema type needs to be used ,<br> Ex: StructType schema=DataTypes.createStructType(new StructField[]{<br>DataTypes.createStructField("field_name",DataTypes.IntegerType,isNullable)<br>}|
 |.load("src/main/resources/a.txt")|Read the data from file path|
+
 
 **Print the Details:**<br>
 
@@ -40,3 +41,9 @@ ii)Task are Threads which executes the Application Code<br>
 |--|--|----|
 |df.show()|Print the DataSet Frame|df.show(7)-Only 7 rows,<br>df.show(7,90)- After 90 characters truncate|
 |df.printSchema()|Print the Schema which is fetched|
+
+When nested json is put into DataSet , only the values of nested fields will be present in Dataset.<br>For Ex: {<br>&nbsp;&nbsp;&nbsp;&nbsp;"address":{<br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"city":"cbe"<br>&nbsp;&nbsp;&nbsp;&nbsp;}<br>}<br> which will give the dataset value as <br> 
+|address|
+|---|
+|cbe|
+                                          

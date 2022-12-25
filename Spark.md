@@ -14,6 +14,13 @@ We have 2 kinds of Node <br>
 i)Data Partition is loaded into Memory<br>
 ii)Task are Threads which executes the Application Code<br>
 
+|Data Set|Data Frame|
+|-----|-----|
+|DataSet<UserDefinedPOJO>|DataSet<Row>|
+|It loads UserDefined Java pojo classes|It loads json, xml, Database tables and so|
+|--|Its more efficient Query optimizers known as tungsten|
+|Convert UserDefined DataSet to DataFrame for efficient Optimization||
+
 |Steps|Object Name|Action|
 |----|---|-----|
 |Step 1:Establishing Connection to Spark Master|SparkSession|MasterNode,|
@@ -34,12 +41,24 @@ ii)Task are Threads which executes the Application Code<br>
 |.schema(schema)|If UserDefined Schema type needs to be used ,<br> Ex: StructType schema=DataTypes.createStructType(new StructField[]{<br>DataTypes.createStructField("field_name",DataTypes.IntegerType,isNullable)<br>}|
 |.load("src/main/resources/a.txt")|Read the data from file path|
 
-** Transforming Input format : ** <br>
+**Transforming Input format :** <br>
 
 |Transforming Format|Usage|
 |---|---|
 |Creating New Column|df.withColumn("newColName","data")|
 |Creating New Column from inner field|df.withColumn("newColName",df.col("outerFieldName.innerFieldName"))|
+|Filtering by a specific column values<br>Converting that field to lowercase values and contains park |df.filter("lower(fieldName) like '%park%' ")|
+|Renaming Column|df.withColumnRenamed("newColumnName","oldColumnName")|
+|No Data to supply to column|df.withColumn("nullValColumnName",lit("UNKNOWN"))|
+|Dropping a column|df.drop("oldColName")<br> If needed Extract Values and only then Drop|
+|Getting first Index and second Index to a specific column| df.withColumn("geoX",df.col("fieldName.innerfieldName").getItem(0))<br>df.withColumn("geoX",df.col("fieldName.innerfieldName").getItem(1))|
+|Joining 2 DataFrames|df1.unionByName(df2) - Irrespective of order , joining based on column Name<br> df1.union(df2) - columns order in both dataframes should match|
+|Finding common between 2 DataFrames|df1.intersect(df2)|
+|Except of DataFrames1 in DataFrames2|df1.except(df2)|
+|Converting DataSet to DataFrame|ds.toDF()|
+|Converting DataFrame to DataSet|df.as(Encoders.STRING())|
+|Creating a new DataSet|sparkSession.createDataset(userDefinedObj,Encoders.STRING())|
+|It needs to be converted to DataFrame for using inbuilt functions||
 
 **Print the Details:**<br>
 

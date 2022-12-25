@@ -23,7 +23,7 @@ ii)Task are Threads which executes the Application Code<br>
 
 **Reading Input format:**<br>
 
-|Input Format||
+|Input Format|Usage|
 |---|---|
 |.option("header","true")| if Title column is present then True|
 |.option("multiline","true")|if a single row data is present in multiple lines|
@@ -34,6 +34,12 @@ ii)Task are Threads which executes the Application Code<br>
 |.schema(schema)|If UserDefined Schema type needs to be used ,<br> Ex: StructType schema=DataTypes.createStructType(new StructField[]{<br>DataTypes.createStructField("field_name",DataTypes.IntegerType,isNullable)<br>}|
 |.load("src/main/resources/a.txt")|Read the data from file path|
 
+** Transforming Input format : ** <br>
+
+|Transforming Format|Usage|
+|---|---|
+|Creating New Column|df.withColumn("newColName","data")|
+|Creating New Column from inner field|df.withColumn("newColName",df.col("outerFieldName.innerFieldName"))|
 
 **Print the Details:**<br>
 

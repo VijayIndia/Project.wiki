@@ -61,6 +61,7 @@ ii)Task are Threads which executes the Application Code<br>
 |Converting DataFrame to DataSet|df.as(Encoders.STRING())|
 |Creating a new DataSet|sparkSession.createDataset(userDefinedObj,Encoders.STRING())|
 |Mapping Function|ds.map((MapFunction<String,String>)row->row+"Add Text",Encoders.STRING());<br>//Passing lambda in 1st parameter,Encoder format in 2nd parameter|
+|Reducing Function|ds.reduce(new StringReducer());<br><br> class StringReducer implements ReduceFunction<String,Serializable>{<br> @Override<br>public String call(String v1,String v2){<br> &nbsp;&nbsp;&nbsp;&nbsp;return v1+v2;<br> }<br> //Passing 2 Input parameters and getting 1 output result|
 
 
 **Print the Details:**<br>

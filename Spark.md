@@ -20,6 +20,7 @@ ii)Task are Threads which executes the Application Code<br>
 |It loads UserDefined Java pojo classes|It loads json, xml, Database tables and so|
 |--|Its more efficient Query optimizers known as tungsten|
 |Convert UserDefined DataSet to DataFrame for efficient Optimization||
+|It needs to be converted to DataFrame for using inbuilt functions||
 
 |Steps|Object Name|Action|
 |----|---|-----|
@@ -41,6 +42,7 @@ ii)Task are Threads which executes the Application Code<br>
 |.schema(schema)|If UserDefined Schema type needs to be used ,<br> Ex: StructType schema=DataTypes.createStructType(new StructField[]{<br>DataTypes.createStructField("field_name",DataTypes.IntegerType,isNullable)<br>}|
 |.load("src/main/resources/a.txt")|Read the data from file path|
 
+
 **Transforming Input format :** <br>
 
 |Transforming Format|Usage|
@@ -58,7 +60,8 @@ ii)Task are Threads which executes the Application Code<br>
 |Converting DataSet to DataFrame|ds.toDF()|
 |Converting DataFrame to DataSet|df.as(Encoders.STRING())|
 |Creating a new DataSet|sparkSession.createDataset(userDefinedObj,Encoders.STRING())|
-|It needs to be converted to DataFrame for using inbuilt functions||
+|Mapping Function|ds.map((MapFunction<String,String>)row->row+"Add Text",Encoders.STRING());<br>//Passing lambda in 1st parameter,Encoder format in 2nd parameter|
+
 
 **Print the Details:**<br>
 

@@ -67,6 +67,9 @@ ii)Task are Threads which executes the Application Code<br>
 |Mapping Function|ds.map((MapFunction<String,String>)row->row+"Add Text",Encoders.STRING());<br>//Passing lambda in 1st parameter,Encoder format in 2nd parameter|Needed to implement MapFunction |
 |Reducing Function|ds.reduce(new StringReducer());<br><br> class StringReducer implements ReduceFunction<String,Serializable>{<br> @Override<br>public String call(String v1,String v2){<br> &nbsp;&nbsp;&nbsp;&nbsp;return v1+v2;<br> }<br> //Passing 2 Input parameters and getting 1 output result|Needed to implement ReduceFunction|
 |flatMap Function| df.flatMap(new LineMapper(),Encoders.STRING());<br> //Param with 1 input and generates multiple outputs<br> //Its exact opposite of Reduce function |Needed to implement FlatMapFunction |
+|Count by Particular column|df.groupBy("col1").agg(count("col1").as("ColCount"))||
+|Max by Particular column|df.groupBy("col1").agg(max("col1").as("maxColCount"))||
+|Multiple Aggregate functions together|df.groupBy("col1").agg(<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;count("col1").as("ColCount")<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;max("col1").as("maxColCount")<br>);||
 
 **Print the Details:**<br>
 

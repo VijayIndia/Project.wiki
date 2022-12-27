@@ -50,7 +50,7 @@ ii)Task are Threads which executes the Application Code<br>
 |Creating New Column|df.withColumn("newColName","data")||
 |Creating New Column from inner field|df.withColumn("newColName",df.col("outerFieldName.innerFieldName"))||
 |Filtering by a specific column values<br>Converting that field to lowercase values and contains park |df.filter("lower(fieldName) like '%park%' ")<br> df.filter("value NOT IN "+ arr)||
-|Where by a specific column|df.where(df.col("gpa").gt(3.0).and(df.col("gpa").lt(4.5)) )|Its similar to filter condition|
+|Where by a specific column|df.where(df.col("gpa").gt(3.0).and(df.col("gpa").lt(4.5)) )|Its exactly same as filter condition|
 |Renaming Column|df.withColumnRenamed("newColumnName","oldColumnName")||
 |Grouping & ordering by Count|df=df.groupBy("specificColumn").count();<br> df = df.orderBy(df.col("count").count());||
 |No Data to supply to column|df.withColumn("nullValColumnName",lit("UNKNOWN"))||

@@ -56,12 +56,13 @@ ii)Task are Threads which executes the Application Code<br>
 |Dropping a column|df.drop("oldColName")<br> If needed Extract Values and only then Drop||
 |Getting first Index and second Index to a specific column| df.withColumn("geoX",df.col("fieldName.innerfieldName").getItem(0))<br>df.withColumn("geoX",df.col("fieldName.innerfieldName").getItem(1))||
 |Joining 2 DataFrames|df1.unionByName(df2) - Irrespective of order , joining based on column Name<br> df1.union(df2) - columns order in both dataframes should match||
+|Joining 2 DataFrames based on specific column|df1.join(df2,df1.col("col1").equalTo(df2.col("col1")));<br>//They are joining df1 & df2 based on col1||
 |Finding common between 2 DataFrames|df1.intersect(df2)||
 |Except of DataFrames1 in DataFrames2|df1.except(df2)||
 |Converting DataSet to DataFrame|ds.toDF()||
 |Converting DataFrame to DataSet|df.as(Encoders.STRING())||
 |Creating a new DataSet|sparkSession.createDataset(userDefinedObj,Encoders.STRING())||
-|Mapping Function|ds.map((MapFunction<String,String>)row->row+"Add Text",Encoders.STRING());<br>//Passing lambda in 1st parameter,Encoder format in 2nd parameter|Needed to implement |
+|Mapping Function|ds.map((MapFunction<String,String>)row->row+"Add Text",Encoders.STRING());<br>//Passing lambda in 1st parameter,Encoder format in 2nd parameter|Needed to implement MapFunction |
 |Reducing Function|ds.reduce(new StringReducer());<br><br> class StringReducer implements ReduceFunction<String,Serializable>{<br> @Override<br>public String call(String v1,String v2){<br> &nbsp;&nbsp;&nbsp;&nbsp;return v1+v2;<br> }<br> //Passing 2 Input parameters and getting 1 output result|Needed to implement ReduceFunction|
 |flatMap Function| df.flatMap(new LineMapper(),Encoders.STRING());<br> //Param with 1 input and generates multiple outputs<br> //Its exact opposite of Reduce function |Needed to implement FlatMapFunction |
 
